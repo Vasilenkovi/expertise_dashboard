@@ -1,0 +1,68 @@
+{% extends "visual/base.html" %}
+{% block title %}{{ data.author.name }}{% endblock %}
+{% block content %}
+{% with a=data.author %}
+<div class="profile-head card">
+  <div class="stereotype">Т3 · оценка сотрудника</div>
+  <h1>{{ a.name }} {% if a.is_synthetic %}<span class="badge">синтетический</span>{% endif %}</h1>
+  <div class="meta">
+    <span>ORCID <b>{{ a.orcid|default:"-" }}</b></span>
+    <span>{{ a.affiliation }}</span>
+    <span>Период: <b>{{ a.first_year|default:"-" }}–{{ a.last_year|default:"-" }}</b></span>
+  </div>
+  <div class="kpis compact">
+    <div class="kpi"><div class="kpi-value">{{ a.n_works }}</div><div class="kpi-label">работ</div></div>
+    <div class="kpi"><div class="kpi-value">{{ a.mean_fwci|floatformat:2 }}</div><div class="kpi-label">средний FWCI</div></div>
+    <div class="kpi"><div class="kpi-value">{{ a.n_coauthors }}</div><div class="kpi-label">соавторов</div></div>
+    <div class="kpi"><div class="kpi-value">{{ data.interdisciplinary.share }}%</div><div class="kpi-label">междисциплинарных</div></div>
+    <div class="kpi wide"><div class="kpi-value small">{{ a.main_domain|default:"-" }}</div><div class="kpi-label">основное направление</div></div>
+  </div>
+</div>
+{% endwith %}
+
+<section class="card"><h2>Публикационная активность</h2><p class="hint">Работы по годам с разбивкой по основному направлению работы; линия - средний FWCI (пунктир - мировой уровень 1,0).</p><div id="activity" class="chart"></div></section>
+
+<section class="grid g-1-1">
+  <div class="card"><h2>Темы</h2><p class="hint">Доля направлений в профиле (domain_scores).</p><div id="topics" class="chart"></div></div>
+  <div class="card"><h2>Междисциплинарность</h2><p class="hint">Пары направлений внутри одной работы.</p><div id="pairs" class="chart"></div></div>
+</section>
+
+<section class="grid g-1-1">
+  <div class="card">
+    <h2>Радар компетенций</h2>
+    <p class="hint">E_f по 6 направлениям: среднее перцентилей P_t, P_ex, P_FWCI, P_team среди авторов ТПУ в направлении (0,5 - медиана); пунктир - медиана ТПУ.</p>
+    <div id="radar" class="chart"></div>
+    <table class="table small">
+      <thead><tr><th>Направление</th><th class="num">E_f</th><th class="num">ТПУ</th><th class="num" title="термины и инструменты">P_t</th><th class="num" title="опыт и актуальность">P_ex</th><th class="num" title="признание">P_FWCI</th><th class="num" title="междисциплинарная работа в командах">P_team</th><th class="num">работ</th></tr></thead>
+      <tbody>{% for r in data.radar %}<tr><td><span class="dot" style="background:{{ r.color }}"></span>{{ r.label }}</td><td class="num"><b>{{ r.value }}</b></td><td class="num muted">{{ r.median }}</td><td class="num">{{ r.p_t }}</td><td class="num">{{ r.p_ex }}</td><td class="num">{{ r.p_fwci }}</td><td class="num">{{ r.p_team }}</td><td class="num">{{ r.n_papers }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Близкие авторы</h2><a href="{% url 'visual:teams' %}?author={{ data.author.id }}">Посмотреть коллективы сотрудника</a>
+    <p class="hint">Ближе к центру - выше тематическая близость. Сплошная линия - уже соавторы, пунктир - потенциальные. Клик по узлу - профиль.</p>
+    <div id="neighbours" class="chart tall"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Список работ <span class="muted">({{ data.works|length }})</span></h2>
+  <table class="table works" id="works-table">
+    <thead><tr><th>Год</th><th>Работа</th><th>Направления</th><th class="num">FWCI</th></tr></thead>
+    <tbody>
+    {% for w in data.works %}
+      <tr class="{% if forloop.counter > 15 %}hidden-row{% endif %}">
+        <td>{{ w.year }}</td>
+        <td><div class="title">{{ w.title }}</div>
+            <div class="muted">{{ w.type }} · {{ w.venue }}{% if w.coauthors %} · соавторы:
+              {% for c in w.coauthors %}<a href="{% url 'visual:author_profile' c.id %}">{{ c.name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}</div></td>
+        <td>{% for d in w.domains %}<span class="chip" style="border-color:{{ d.color }}"><span class="dot" style="background:{{ d.color }}"></span>{{ d.label }} {{ d.share }}%</span>{% endfor %}</td>
+        <td class="num">{{ w.fwci|floatformat:2 }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if data.works|length > 15 %}<button type="button" class="link" onclick="document.querySelectorAll('.hidden-row').forEach(r=>r.classList.remove('hidden-row')); this.remove();">Показать все работы</button>{% endif %}
+</section>
+{{ data|json_script:"profile-data" }}
+{% endblock %}
+{% block scripts %}<script>renderProfile(JSON.parse(document.getElementById("profile-data").textContent), "{% url 'visual:author_profile' 0 %}");</script>{% endblock %}

@@ -1,0 +1,3 @@
+{% extends "visual/base.html" %}{% block title %}Поиск рецензента{% endblock %}
+{% block content %}<h1>Поиск рецензента</h1><p>Выберите направление рукописи. Кандидаты упорядочены по оценке экспертизы E_f в этом направлении.</p>
+{% include "visual/domain_picker.html" %}{% if selected %}<section class="card"><h2>{{ selected.label }}</h2>{% include "visual/ranking.html" %}</section>{% endif %}{% endblock %}

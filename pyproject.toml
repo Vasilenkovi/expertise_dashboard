@@ -1,0 +1,12 @@
+[project]
+name = "yap-dashboard"
+version = "0.1.0"
+description = "Дашборд профилей научных сотрудников: Django (processor + visual), Postgres"
+requires-python = ">=3.11"
+dependencies = [
+  "Django>=5.2,<6.1",
+  "psycopg[binary]>=3.2",
+]
+
+[project.optional-dependencies]
+prod = ["gunicorn>=23.0"]

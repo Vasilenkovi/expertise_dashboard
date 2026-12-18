@@ -1,0 +1,3 @@
+<table class="table"><thead><tr><th>Сотрудник</th><th>E_f</th><th>Терминология P_t</th><th>Опыт P_ex</th><th>Признание P_FWCI</th><th>Команды P_team</th><th>Работ</th></tr></thead><tbody>
+{% for e in experts %}<tr><td><a href="{% url 'visual:author_profile' e.author_id %}">{{ e.author.name }}</a></td><td>{{ e.score|floatformat:2 }}</td><td>{{ e.p_t|floatformat:2 }}</td><td>{{ e.p_ex|floatformat:2 }}</td><td>{{ e.p_fwci|floatformat:2 }}</td><td>{{ e.p_team|floatformat:2 }}</td><td>{{ e.n_papers }}</td></tr>{% empty %}<tr><td colspan="7">Для направления ещё нет оценок экспертизы.</td></tr>{% endfor %}
+</tbody></table>

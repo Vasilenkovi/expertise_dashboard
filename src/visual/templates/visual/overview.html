@@ -1,0 +1,68 @@
+{% extends "visual/base.html" %}
+{% block title %}Обзор организации{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="stereotype">Т4 · направления организации</div>
+    <h1>Обзор организации</h1>
+  </div>
+  <form class="filters" method="get">
+    <label>Период
+      <select name="from">
+        <option value="">с начала</option>
+        {% for y in years %}<option value="{{ y }}" {% if filters.from == y %}selected{% endif %}>{{ y }}</option>{% endfor %}
+      </select>
+      -
+      <select name="to">
+        <option value="">по сей день</option>
+        {% for y in years %}<option value="{{ y }}" {% if filters.to == y %}selected{% endif %}>{{ y }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Тип работ
+      <select name="type">
+        <option value="">все</option>
+        {% for value, label in data.work_types %}<option value="{{ value }}" {% if filters.type == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </label>
+    <button type="submit">Применить</button>
+  </form>
+</div>
+
+<section class="kpis">
+  <div class="kpi"><div class="kpi-value">{{ data.kpi.works }}</div><div class="kpi-label">работ</div></div>
+  <div class="kpi"><div class="kpi-value">{{ data.kpi.authors }}</div><div class="kpi-label">авторов</div></div>
+  <div class="kpi"><div class="kpi-value">{{ data.kpi.directions }}</div><div class="kpi-label">направлений FOS</div></div>
+  <div class="kpi"><div class="kpi-value">{{ data.kpi.mean_fwci }}</div><div class="kpi-label">средний FWCI</div></div>
+  <div class="kpi"><div class="kpi-value">{{ data.kpi.interdisciplinary_share }}%</div><div class="kpi-label">междисциплинарных работ</div></div>
+</section>
+
+<section class="grid g-2-1">
+  <div class="card"><h2>Структура направлений</h2><div id="treemap" class="chart tall"></div></div>
+  <div class="card">
+    <h2>Самые продуктивные авторы</h2>
+    <table class="table">
+      <thead><tr><th>Автор</th><th class="num">Работ</th><th class="num">FWCI</th></tr></thead>
+      <tbody>
+      {% for a in data.top_authors %}
+        <tr><td><a href="{% url 'visual:author_profile' a.id %}">{{ a.name }}</a><div class="muted">{{ a.main_domain__label }}</div></td>
+            <td class="num">{{ a.n }}</td><td class="num">{{ a.mean_fwci|floatformat:2 }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="grid g-1-1">
+  <div class="card"><h2>Динамика по областям</h2><div id="dynamics" class="chart"></div></div>
+  <div class="card"><h2>Объём × качество</h2><p class="hint">Работы и средний FWCI направления, размер - число авторов.</p><div id="bubbles" class="chart"></div></div>
+</section>
+
+<section class="grid g-1-2">
+  <div class="card"><h2>Концентрация публикаций</h2><div id="lorenz" class="chart"></div></div>
+  <div class="card note">
+    <h2>Детализация направления</h2><form action="{% url 'visual:domain' %}" class="filters"><label>Направление <select name="domain">{% for d in data.bubbles %}<option value="{{ d.code }}">{{ d.label }}</option>{% endfor %}</select></label><button>Открыть</button></form>
+  </div>
+</section>
+{{ data|json_script:"overview-data" }}
+{% endblock %}
+{% block scripts %}<script>renderOverview(JSON.parse(document.getElementById("overview-data").textContent));</script>{% endblock %}

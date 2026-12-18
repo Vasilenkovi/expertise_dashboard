@@ -1,0 +1,14 @@
+{% extends "visual/base.html" %}{% block title %}Коллективы{% endblock %}
+{% block content %}<h1>Коллективы</h1><form class="filters"><label>Сотрудник <input name="q" value="{{ term }}" placeholder="ФИО или ORCID"></label><button>Найти</button></form>
+{% if author %}<section class="card"><h2><a href="{% url 'visual:author_profile' author.pk %}">{{ author.name }}</a></h2>
+<form class="filters"><input type="hidden" name="author" value="{{ author.pk }}"><label>Связи <select name="kind"><option value="all">Все</option><option value="actual" {% if kind == 'actual' %}selected{% endif %}>Соавторы</option><option value="potential" {% if kind == 'potential' %}selected{% endif %}>Потенциальные соавторы</option></select></label><button>Применить</button></form>
+{% if members %}<div id="team-network" class="chart tall"></div><p>На графе до 40 связей. Сплошная линия обозначает совместные публикации, пунктир - тематическую близость без совместных работ.</p>{% endif %}
+<table class="table"><tr><th>Сотрудник</th><th>Основная тематика</th><th>Совместные работы</th><th>Близость</th></tr>{% for a,n,s in members %}<tr><td><a href="{% url 'visual:author_profile' a.pk %}">{{ a.name }}</a></td><td>{% if a.main_domain %}<a href="{% url 'visual:domain' %}?domain={{ a.main_domain_id }}">{{ a.main_domain.label }}</a>{% endif %}</td><td>{{ n }}</td><td>{{ s|floatformat:2|default:"-" }}</td></tr>{% empty %}<tr><td colspan="4">Связей этого типа нет.</td></tr>{% endfor %}</table></section>
+{% else %}<section class="card"><h2>Выберите сотрудника</h2>{% for a in candidates %}<p><a href="?author={{ a.id }}">{{ a.name }}</a> · {{ a.main_domain__label }}</p>{% empty %}Сотрудники не найдены.{% endfor %}</section>{% endif %}
+{{ graph|json_script:"team-data" }}{% endblock %}
+{% block scripts %}{% if members %}<script>
+const members=JSON.parse(document.getElementById("team-data").textContent);
+const x=members.map((_,i)=>Math.cos(2*Math.PI*i/members.length)), y=members.map((_,i)=>Math.sin(2*Math.PI*i/members.length));
+const edges=members.map((m,i)=>({type:"scatter",mode:"lines",x:[0,x[i]],y:[0,y[i]],hoverinfo:"skip",line:{width:1.5,color:m.joint?ACCENT:"#888",dash:m.joint?"solid":"dot"}}));
+Plotly.newPlot("team-network",[...edges,{type:"scatter",mode:"markers",x:[0,...x],y:[0,...y],text:["{{ author.name|escapejs }}",...members.map(m=>m.name)],hovertemplate:"%{text}<extra></extra>",marker:{size:13,color:ACCENT}}],base({showlegend:false,xaxis:{visible:false},yaxis:{visible:false,scaleanchor:"x"}}),CONFIG);
+</script>{% endif %}{% endblock %}

@@ -1,0 +1,30 @@
+{% load static %}<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Профили научных сотрудников{% endblock %} · ТПУ</title>
+  <link rel="stylesheet" href="{% static 'visual/style.css' %}">
+  <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js" charset="utf-8"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{% url 'visual:overview' %}">Профили научных сотрудников <span>ТПУ</span></a>
+  <nav>
+    <a href="{% url 'visual:overview' %}" class="{% if request.resolver_match.url_name == 'overview' %}active{% endif %}">Обзор организации</a>
+    <a href="{% url 'visual:domain' %}" class="{% if request.resolver_match.url_name == 'domain' %}active{% endif %}">Детализация направления</a>
+    <a href="{% url 'visual:reviewers' %}" class="{% if request.resolver_match.url_name == 'reviewers' %}active{% endif %}">Поиск рецензента</a>
+    <a href="{% url 'visual:teams' %}" class="{% if request.resolver_match.url_name == 'teams' %}active{% endif %}">Коллективы</a>
+  </nav>
+  <form class="search" action="{% url 'visual:author_search' %}" method="get">
+    <input type="search" name="q" placeholder="Сотрудник: ФИО или ORCID" value="{{ query|default:'' }}">
+  </form>
+</header>
+<main>
+  {% block content %}{% endblock %}
+</main>
+<footer>Демонстрационный набор: синтетические данные (1000 авторов, 6000 работ), имена и ORCID вымышленные.</footer>
+<script src="{% static 'visual/charts.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

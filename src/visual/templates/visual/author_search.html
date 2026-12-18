@@ -1,0 +1,18 @@
+{% extends "visual/base.html" %}
+{% block title %}Поиск сотрудника{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Сотрудники{% if query %}: «{{ query }}»{% endif %}</h1></div>
+<section class="card">
+  <table class="table">
+    <thead><tr><th>Автор</th><th>ORCID</th><th>Основное направление</th><th class="num">Работ</th></tr></thead>
+    <tbody>
+    {% for a in results %}
+      <tr><td><a href="{% url 'visual:author_profile' a.id %}">{{ a.name }}</a></td><td class="muted">{{ a.orcid }}</td>
+          <td>{{ a.main_domain__label|default:"—" }}</td><td class="num">{{ a.n_works }}</td></tr>
+    {% empty %}
+      <tr><td colspan="4" class="muted">Никого не нашлось</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

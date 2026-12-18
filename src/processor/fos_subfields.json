@@ -1,0 +1,554 @@
+{
+  "1.01": [
+    [
+      "1.01.a",
+      "Pure mathematics"
+    ],
+    [
+      "1.01.b",
+      "Applied mathematics"
+    ],
+    [
+      "1.01.c",
+      "Statistics and probability"
+    ]
+  ],
+  "1.02": [
+    [
+      "1.02.a",
+      "Computer sciences"
+    ],
+    [
+      "1.02.b",
+      "Artificial intelligence and machine learning"
+    ],
+    [
+      "1.02.c",
+      "Information science and bioinformatics"
+    ]
+  ],
+  "1.03": [
+    [
+      "1.03.a",
+      "Atomic, molecular and chemical physics"
+    ],
+    [
+      "1.03.b",
+      "Condensed matter physics"
+    ],
+    [
+      "1.03.c",
+      "Particles and field physics"
+    ],
+    [
+      "1.03.d",
+      "Nuclear physics"
+    ],
+    [
+      "1.03.e",
+      "Fluids and plasma physics"
+    ],
+    [
+      "1.03.f",
+      "Optics, laser optics and quantum optics"
+    ],
+    [
+      "1.03.g",
+      "Acoustics"
+    ],
+    [
+      "1.03.h",
+      "Astronomy, astrophysics and space science"
+    ]
+  ],
+  "1.04": [
+    [
+      "1.04.a",
+      "Organic chemistry"
+    ],
+    [
+      "1.04.b",
+      "Inorganic and nuclear chemistry"
+    ],
+    [
+      "1.04.c",
+      "Physical chemistry"
+    ],
+    [
+      "1.04.d",
+      "Polymer science"
+    ],
+    [
+      "1.04.e",
+      "Electrochemistry, batteries, fuel cells, corrosion"
+    ],
+    [
+      "1.04.f",
+      "Colloid chemistry"
+    ],
+    [
+      "1.04.g",
+      "Analytical chemistry"
+    ]
+  ],
+  "1.05": [
+    [
+      "1.05.a",
+      "Geology and mineralogy"
+    ],
+    [
+      "1.05.b",
+      "Palaeontology"
+    ],
+    [
+      "1.05.c",
+      "Geochemistry and geophysics"
+    ],
+    [
+      "1.05.d",
+      "Physical geography and volcanology"
+    ],
+    [
+      "1.05.e",
+      "Environmental sciences"
+    ],
+    [
+      "1.05.f",
+      "Meteorology, atmospheric sciences and climatic research"
+    ],
+    [
+      "1.05.g",
+      "Oceanography, hydrology and water resources"
+    ]
+  ],
+  "1.06": [
+    [
+      "1.06.a",
+      "Cell biology and microbiology"
+    ],
+    [
+      "1.06.b",
+      "Virology and mycology"
+    ],
+    [
+      "1.06.c",
+      "Biochemistry and molecular biology"
+    ],
+    [
+      "1.06.d",
+      "Biophysics"
+    ],
+    [
+      "1.06.e",
+      "Genetics and heredity"
+    ],
+    [
+      "1.06.f",
+      "Plant sciences and botany"
+    ],
+    [
+      "1.06.g",
+      "Zoology and entomology"
+    ],
+    [
+      "1.06.h",
+      "Marine and freshwater biology"
+    ],
+    [
+      "1.06.i",
+      "Ecology and biodiversity conservation"
+    ],
+    [
+      "1.06.j",
+      "Evolutionary and theoretical biology"
+    ]
+  ],
+  "2.01": [
+    [
+      "2.01.a",
+      "Architecture engineering"
+    ],
+    [
+      "2.01.b",
+      "Construction engineering, municipal and structural engineering"
+    ],
+    [
+      "2.01.c",
+      "Transport engineering"
+    ]
+  ],
+  "2.02": [
+    [
+      "2.02.a",
+      "Electrical and electronic engineering"
+    ],
+    [
+      "2.02.b",
+      "Electric power systems and power electronics"
+    ],
+    [
+      "2.02.c",
+      "Robotics and automatic control"
+    ],
+    [
+      "2.02.d",
+      "Automation and control systems"
+    ],
+    [
+      "2.02.e",
+      "Communication engineering, telecommunications and wireless networks"
+    ],
+    [
+      "2.02.f",
+      "Computer hardware and architecture"
+    ]
+  ],
+  "2.03": [
+    [
+      "2.03.a",
+      "Applied mechanics"
+    ],
+    [
+      "2.03.b",
+      "Thermodynamics, heat and mass transfer"
+    ],
+    [
+      "2.03.c",
+      "Aerospace engineering"
+    ],
+    [
+      "2.03.d",
+      "Nuclear related engineering"
+    ],
+    [
+      "2.03.e",
+      "Audio engineering, reliability analysis"
+    ]
+  ],
+  "2.04": [
+    [
+      "2.04.a",
+      "Chemical engineering (plants, products)"
+    ],
+    [
+      "2.04.b",
+      "Chemical process engineering"
+    ]
+  ],
+  "2.05": [
+    [
+      "2.05.a",
+      "Metals and alloys"
+    ],
+    [
+      "2.05.b",
+      "Ceramics"
+    ],
+    [
+      "2.05.c",
+      "Coating and films"
+    ],
+    [
+      "2.05.d",
+      "Composites"
+    ],
+    [
+      "2.05.e",
+      "Paper, wood and textiles"
+    ]
+  ],
+  "2.06": [
+    [
+      "2.06.a",
+      "Medical engineering"
+    ],
+    [
+      "2.06.b",
+      "Medical laboratory technology"
+    ]
+  ],
+  "2.07": [
+    [
+      "2.07.a",
+      "Environmental and geological engineering, geotechnics"
+    ],
+    [
+      "2.07.b",
+      "Petroleum engineering, oil and gas"
+    ],
+    [
+      "2.07.c",
+      "Energy and fuels"
+    ],
+    [
+      "2.07.d",
+      "Remote sensing"
+    ],
+    [
+      "2.07.e",
+      "Mining and mineral processing"
+    ],
+    [
+      "2.07.f",
+      "Marine engineering and ocean engineering"
+    ]
+  ],
+  "2.08": [
+    [
+      "2.08.a",
+      "Bioremediation"
+    ],
+    [
+      "2.08.b",
+      "Diagnostic biotechnologies in environmental management"
+    ]
+  ],
+  "2.09": [
+    [
+      "2.09.a",
+      "Bioprocessing technologies, biocatalysis, fermentation"
+    ],
+    [
+      "2.09.b",
+      "Bioproducts, biomaterials, bioplastics, biofuels"
+    ]
+  ],
+  "2.10": [
+    [
+      "2.10.a",
+      "Nano-materials (production and properties)"
+    ],
+    [
+      "2.10.b",
+      "Nano-processes (applications on nano-scale)"
+    ]
+  ],
+  "3.01": [
+    [
+      "3.01.a",
+      "Anatomy and morphology"
+    ],
+    [
+      "3.01.b",
+      "Immunology and human genetics"
+    ],
+    [
+      "3.01.c",
+      "Neurosciences"
+    ],
+    [
+      "3.01.d",
+      "Pharmacology, pharmacy and medicinal chemistry"
+    ],
+    [
+      "3.01.e",
+      "Toxicology"
+    ],
+    [
+      "3.01.f",
+      "Physiology and pathology"
+    ]
+  ],
+  "3.02": [
+    [
+      "3.02.a",
+      "Cardiac and cardiovascular systems"
+    ],
+    [
+      "3.02.b",
+      "Oncology"
+    ],
+    [
+      "3.02.c",
+      "Surgery, orthopaedics and transplantation"
+    ],
+    [
+      "3.02.d",
+      "Radiology, nuclear medicine and medical imaging"
+    ],
+    [
+      "3.02.e",
+      "Paediatrics, obstetrics and gynaecology"
+    ],
+    [
+      "3.02.f",
+      "Clinical neurology and psychiatry"
+    ],
+    [
+      "3.02.g",
+      "General and internal medicine"
+    ]
+  ],
+  "3.03": [
+    [
+      "3.03.a",
+      "Health care sciences and services"
+    ],
+    [
+      "3.03.b",
+      "Public and environmental health"
+    ],
+    [
+      "3.03.c",
+      "Epidemiology and infectious diseases"
+    ],
+    [
+      "3.03.d",
+      "Nutrition and dietetics"
+    ],
+    [
+      "3.03.e",
+      "Occupational health"
+    ],
+    [
+      "3.03.f",
+      "Sport and fitness sciences"
+    ]
+  ],
+  "3.04": [
+    [
+      "3.04.a",
+      "Technologies involving the manipulation of cells, tissues, organs"
+    ],
+    [
+      "3.04.b",
+      "Biomaterials for medical implants, devices, sensors"
+    ],
+    [
+      "3.04.c",
+      "Technologies identifying the functioning of DNA and proteins"
+    ]
+  ],
+  "4.01": [
+    [
+      "4.01.a",
+      "Agriculture and agronomy"
+    ],
+    [
+      "4.01.b",
+      "Forestry"
+    ],
+    [
+      "4.01.c",
+      "Fisheries"
+    ],
+    [
+      "4.01.d",
+      "Soil science"
+    ],
+    [
+      "4.01.e",
+      "Plant breeding and plant protection"
+    ]
+  ],
+  "4.02": [
+    [
+      "4.02.a",
+      "Animal and dairy science"
+    ]
+  ],
+  "4.03": [
+    [
+      "4.03.a",
+      "Veterinary science"
+    ]
+  ],
+  "4.04": [
+    [
+      "4.04.a",
+      "Agricultural and food biotechnology"
+    ]
+  ],
+  "5.01": [
+    [
+      "5.01.a",
+      "Psychology"
+    ]
+  ],
+  "5.02": [
+    [
+      "5.02.a",
+      "Economics and econometrics"
+    ],
+    [
+      "5.02.b",
+      "Business and management"
+    ]
+  ],
+  "5.03": [
+    [
+      "5.03.a",
+      "Education, general, including training and pedagogy"
+    ],
+    [
+      "5.03.b",
+      "Higher and engineering education"
+    ]
+  ],
+  "5.04": [
+    [
+      "5.04.a",
+      "Sociology and demography"
+    ],
+    [
+      "5.04.b",
+      "Social issues and anthropology"
+    ]
+  ],
+  "5.05": [
+    [
+      "5.05.a",
+      "Law and criminology"
+    ]
+  ],
+  "5.06": [
+    [
+      "5.06.a",
+      "Political science and public administration"
+    ]
+  ],
+  "5.07": [
+    [
+      "5.07.a",
+      "Urban studies and planning"
+    ]
+  ],
+  "5.08": [
+    [
+      "5.08.a",
+      "Journalism, media and socio-cultural communication"
+    ]
+  ],
+  "6.01": [
+    [
+      "6.01.a",
+      "History and archaeology"
+    ]
+  ],
+  "6.02": [
+    [
+      "6.02.a",
+      "Linguistics and languages"
+    ],
+    [
+      "6.02.b",
+      "Literature and literary theory"
+    ]
+  ],
+  "6.03": [
+    [
+      "6.03.a",
+      "Philosophy, history and philosophy of science and technology"
+    ],
+    [
+      "6.03.b",
+      "Ethics and religious studies"
+    ]
+  ],
+  "6.04": [
+    [
+      "6.04.a",
+      "Arts, art history and design"
+    ]
+  ]
+}

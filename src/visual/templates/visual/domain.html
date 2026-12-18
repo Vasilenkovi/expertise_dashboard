@@ -1,0 +1,20 @@
+{% extends "visual/base.html" %}
+{% block title %}Детализация направления{% endblock %}
+{% block content %}<h1>Детализация направления</h1>{% include "visual/domain_picker.html" %}
+{% if selected %}<h2>{{ selected.code }} · {{ selected.label }}</h2>
+{% if selected.level == 3 %}<a href="?domain={{ selected.parent_id }}">← FOS 2 · {{ selected.parent.label }}</a>{% else %}
+{% for d in selected.children.all %}<a class="chip" href="?domain={{ d.pk }}">FOS 3 · {{ d.label }}</a>{% endfor %}{% endif %}
+<section class="grid g-1-1"><div class="card"><h2>Работы по годам</h2>{% if years %}<div id="domain-years" class="chart"></div>{% else %}Нет публикаций.{% endif %}</div>
+<div class="card"><h2>Связанные направления</h2><p>Число публикаций с обоими направлениями</p>{% for r in related %}<p><a href="?domain={{ r.domain_id }}">{{ r.domain__label }}</a> · {{ r.n }}</p>{% empty %}Совместных публикаций нет.{% endfor %}</div></section>
+<section class="card"><h2>Рейтинг экспертов</h2><a href="{% url 'visual:reviewers' %}?domain={{ selected.pk }}">Подобрать рецензента</a>
+{% if experts %}<div id="rank-chart" class="chart"></div>{% endif %}{% include "visual/ranking.html" %}</section>
+<section class="card"><h2>Коллективы направления</h2><p>Составы соавторов по числу совместных работ в направлении</p>
+{% for team,n in teams %}<p>{% for a in team %}<a href="{% url 'visual:teams' %}?author={{ a.pk }}">{{ a.name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %} · {{ n }}</p>{% empty %}Нет совместных работ.{% endfor %}</section>
+{{ years|json_script:"year-data" }}{{ chart|json_script:"rank-data" }}{% endif %}{% endblock %}
+{% block scripts %}{% if years %}<script>
+const years = JSON.parse(document.getElementById("year-data").textContent);
+Plotly.newPlot("domain-years", [{type:"bar", x:years.map(r=>r.work__year), y:years.map(r=>r.n)}], base({yaxis:{title:"Работ"}}), CONFIG);
+</script>{% endif %}{% if experts %}<script>
+const ranks = JSON.parse(document.getElementById("rank-data").textContent).reverse();
+Plotly.newPlot("rank-chart", ["Терминология","Опыт","Признание","Команды"].map((name,i)=>({type:"bar",orientation:"h",name,y:ranks.map(r=>r.label),x:ranks.map(r=>r.parts[i])})),base({barmode:"stack",margin:{l:180,r:20,t:15,b:45},xaxis:{title:"Вклад в E_f"}}),CONFIG);
+</script>{% endif %}{% endblock %}
